@@ -1,0 +1,88 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw data from the operational database
+    database: finsight_db
+    schema: public
+    tables:
+      - name: customers
+        description: Customer master data
+        columns:
+          - name: id
+            description: Primary key (UUID)
+            tests:
+              - unique
+              - not_null
+          - name: name
+            description: Customer full name
+          - name: email
+            description: Customer email address
+            tests:
+              - unique
+          - name: document_number
+            description: CPF or CNPJ
+            tests:
+              - unique
+              - not_null
+          - name: is_active
+            description: Whether the customer account is active
+          - name: created_at
+            description: Account creation timestamp
+          - name: updated_at
+            description: Last update timestamp
+
+      - name: transactions
+        description: Financial transactions
+        columns:
+          - name: id
+            description: Primary key (UUID)
+            tests:
+              - unique
+              - not_null
+          - name: customer_id
+            description: Foreign key to customers
+            tests:
+              - not_null
+              - relationships:
+                  to: source('raw', 'customers')
+                  field: id
+          - name: type
+            description: Transaction type (credit, debit, etc.)
+          - name: amount
+            description: Transaction amount in BRL
+          - name: transaction_date
+            description: When the transaction occurred
+          - name: created_at
+            description: Record creation timestamp
+
+      - name: documents
+        description: Uploaded financial documents
+        columns:
+          - name: id
+            description: Primary key (UUID)
+            tests:
+              - unique
+              - not_null
+          - name: customer_id
+            description: Foreign key to customers
+          - name: type
+            description: Document type
+          - name: status
+            description: Processing status
+          - name: created_at
+            description: Upload timestamp
+
+      - name: credit_scores
+        description: Calculated credit scores
+        columns:
+          - name: id
+            description: Primary key (UUID)
+          - name: customer_id
+            description: Foreign key to customers
+          - name: score
+            description: Credit score (0-1000)
+          - name: risk_level
+            description: Risk classification
+          - name: calculated_at
+            description: When the score was calculated

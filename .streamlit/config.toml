@@ -1,0 +1,21 @@
+[theme]
+# Primary accent color (purple)
+primaryColor = "#667eea"
+
+# Background colors for light mode
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f8f9fc"
+
+# Text color for light mode
+textColor = "#1a1a2e"
+
+# Font
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true
+enableCORS = false
+enableXsrfProtection = true

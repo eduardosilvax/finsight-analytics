@@ -1,0 +1,1 @@
+"""FinSight Analytics source package."""
